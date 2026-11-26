@@ -1,0 +1,162 @@
+/* Nusantara Data — visual identity: deep teal, warm amber, paper white.
+   System fonts only, so the site needs no network at all. */
+:root {
+  --teal: #0b3d3a;
+  --teal-soft: #14655f;
+  --amber: #e8a13a;
+  --amber-deep: #b97a1c;
+  --paper: #f7f4ec;
+  --card: #ffffff;
+  --ink: #1c2422;
+  --muted: #5c6a66;
+  --line: #d9d2c2;
+  --good: #1e7d4f;
+  --bad: #b3372e;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: var(--teal); line-height: 1.2; margin: 0 0 .5rem; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.45rem; margin-top: 2.2rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 .8rem; }
+a { color: var(--teal-soft); }
+.topbar {
+  background: var(--teal);
+  color: #fff;
+  padding: .7rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { display: flex; align-items: baseline; gap: .5rem; text-decoration: none; color: #fff; }
+.brand-mark { color: var(--amber); font-size: 1.3rem; }
+.brand-name { font-family: Georgia, serif; font-weight: bold; font-size: 1.25rem; }
+.brand-sub { font-size: .8rem; opacity: .85; }
+.mainnav { display: flex; flex-wrap: wrap; gap: .2rem .9rem; margin-left: auto; }
+.mainnav a {
+  color: #dcebe8;
+  text-decoration: none;
+  font-size: .92rem;
+  padding: .3rem .45rem;
+  border-radius: 8px;
+}
+.mainnav a:hover { background: rgba(255,255,255,.12); color: #fff; }
+.mainnav a.active { background: var(--amber); color: var(--teal); font-weight: 700; }
+main { max-width: 1060px; margin: 0 auto; padding: 1.4rem 1.2rem 2.5rem; }
+.hero {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-soft) 70%, #1d7a6e 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1.8rem 1.6rem 1.4rem;
+  margin-bottom: 1.4rem;
+}
+.hero h1 { color: #fff; font-size: 2.3rem; margin-bottom: .4rem; }
+.hero p.lede { color: #d7e8e4; font-size: 1.05rem; max-width: 62ch; }
+.hero .scope {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem;
+}
+.scope span {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  padding: .25rem .8rem;
+  font-size: .85rem;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .9rem;
+  margin: 1rem 0;
+}
+.kpi {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+}
+.kpi .label { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.kpi .value { font-family: Georgia, serif; font-size: 1.7rem; font-weight: bold; color: var(--teal); margin: .15rem 0; }
+.kpi .note { font-size: .85rem; color: var(--muted); }
+.kpi .delta { font-weight: 700; }
+.delta.up { color: var(--good); }
+.delta.down { color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+.card h3 { margin-bottom: .2rem; }
+.src { font-size: .8rem; color: var(--muted); margin-top: .6rem; }
+.src::before { content: "Sumber: "; font-weight: 700; }
+.chart { width: 100%; height: auto; display: block; }
+.chart-narrow { max-width: 300px; margin: 0 auto; }
+.chart text { font-family: inherit; fill: var(--muted); }
+.chart .bar-label { fill: var(--ink); font-weight: 700; }
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 3px; margin-right: .3rem; vertical-align: -1px; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  background: var(--card);
+}
+table.data th, table.data td { padding: .55rem .7rem; text-align: left; border-bottom: 1px solid var(--line); }
+table.data th { background: var(--teal); color: #fff; }
+table.data th button {
+  background: none; border: none; color: #fff; font: inherit; font-weight: 700;
+  cursor: pointer; padding: 0; text-align: left;
+}
+table.data th button:hover { text-decoration: underline; }
+table.data tr:nth-child(even) td { background: #f3efe4; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: .8rem 0 1.2rem; }
+.controls label { font-weight: 700; font-size: .92rem; }
+select, input[type="search"] {
+  font: inherit; padding: .45rem .6rem; border: 1px solid var(--line);
+  border-radius: 8px; background: #fff; color: var(--ink);
+}
+.yearbtns { display: flex; gap: .35rem; flex-wrap: wrap; }
+.yearbtns button {
+  font: inherit; padding: .4rem .8rem; border-radius: 999px;
+  border: 1px solid var(--teal-soft); background: #fff; color: var(--teal-soft); cursor: pointer;
+}
+.yearbtns button[aria-pressed="true"] { background: var(--teal); color: #fff; font-weight: 700; }
+.callout {
+  background: #fdf3dd; border-left: 5px solid var(--amber);
+  border-radius: 0 10px 10px 0; padding: .9rem 1.1rem; margin: 1rem 0;
+}
+.breadcrumbs { font-size: .85rem; color: var(--muted); margin-bottom: .6rem; }
+.breadcrumbs a { color: var(--muted); }
+.sitefoot {
+  max-width: 1060px; margin: 0 auto; padding: 1.4rem 1.2rem 2rem;
+  border-top: 2px solid var(--line); font-size: .88rem; color: var(--muted);
+}
+ul.tight { padding-left: 1.2rem; }
+ul.tight li { margin-bottom: .35rem; }
+@media (max-width: 720px) {
+  h1 { font-size: 1.7rem; }
+  .hero h1 { font-size: 1.8rem; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .mainnav { margin-left: 0; }
+  .brand-sub { display: none; }
+  table.data { font-size: .85rem; }
+}
+@media (max-width: 420px) {
+  .kpis { grid-template-columns: 1fr; }
+}
